@@ -546,12 +546,13 @@
         height: 42px;
 
         border: none;
+        border-radius: 50%;
 
-        background: transparent;
+        background: rgba(255, 255, 255, .85);
 
         color: var(--black);
 
-        font-size: 34px;
+        font-size: 30px;
         line-height: 1;
 
         cursor: pointer;
@@ -584,6 +585,103 @@
 
         object-fit: contain;
     }
+
+    /* ===== Галерея фото в окне товара ===== */
+    .modal__image {
+        position: relative;
+        overflow: hidden;
+        touch-action: pan-y;
+    }
+
+    .modal__image img {
+        transition: opacity .25s ease;
+    }
+
+    .modal__image img.is-fading {
+        opacity: 0;
+    }
+
+    .modal__image img.is-photo {
+        max-height: none;
+        object-fit: cover;
+    }
+
+    .modal__image.has-photo {
+        padding: 0;
+        background: #19191b;
+    }
+
+    .gallery-arrow {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+
+        width: 46px;
+        height: 46px;
+
+        display: none;
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 50%;
+
+        background: rgba(25, 25, 27, .72);
+        color: #fff;
+
+        font-size: 22px;
+        line-height: 1;
+
+        cursor: pointer;
+        transform: translateY(-50%);
+        transition: background .2s ease, transform .2s ease;
+    }
+
+    .gallery-arrow:hover {
+        background: var(--orange);
+        transform: translateY(-50%) scale(1.06);
+    }
+
+    .gallery-arrow--prev { left: 16px; }
+    .gallery-arrow--next { right: 16px; }
+
+    .gallery-dots {
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        z-index: 2;
+
+        display: none;
+        gap: 8px;
+
+        padding: 6px 10px;
+        border-radius: 20px;
+        background: rgba(25, 25, 27, .55);
+
+        transform: translateX(-50%);
+    }
+
+    .gallery-dot {
+        width: 8px;
+        height: 8px;
+
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, .45);
+        cursor: pointer;
+        transition: background .2s ease, width .2s ease;
+    }
+
+    .gallery-dot.is-active {
+        width: 22px;
+        border-radius: 4px;
+        background: var(--orange);
+    }
+
+    .modal__image.has-gallery .gallery-arrow { display: flex; }
+    .modal__image.has-gallery .gallery-dots { display: flex; }
 
     .modal__info {
         display: flex;
@@ -1087,6 +1185,14 @@
 
         .modal__image img {
             max-height: 230px;
+        }
+
+        .modal__image.has-gallery {
+            height: 380px;
+        }
+
+        .modal__image.has-gallery img:not(.is-photo) {
+            max-height: 330px;
         }
 
         .modal__info {
@@ -1713,13 +1819,17 @@
         </button>
 
 
-        <div class="modal__image">
+        <div class="modal__image" id="modalGallery">
 
             <img
                 id="modalImage"
                 src=""
                 alt=""
             >
+
+            <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" type="button" aria-label="Предыдущее фото">&#8249;</button>
+            <button class="gallery-arrow gallery-arrow--next" id="galleryNext" type="button" aria-label="Следующее фото">&#8250;</button>
+            <div class="gallery-dots" id="galleryDots"></div>
 
         </div>
 
@@ -1910,6 +2020,92 @@ const botIds = [
 ];
 const messageBotLink = document.getElementById("messageBotLink");
 
+/*
+ * ЖИВЫЕ ФОТО ДЛЯ ГАЛЕРЕИ
+ * Положите фото в папку images/ на хостинге и впишите имена файлов
+ * в кавычках через запятую. Первой всегда показывается основная картинка товара.
+ * Пример:  mrw230h: ["images/mrw-1.jpg", "images/mrw-2.jpg"],
+ */
+const extraPhotos = {
+    mrw230h:    ["images/mrw230h-1.jpg", "images/mrw230h-2.jpg", "images/mrw230h-3.jpg"],
+    aw48he:     ["images/aw48he-1.jpg", "images/aw48he-2.jpg", "images/aw48he-3.jpg"],
+    skmei2420t: ["images/skmei2420t-1.jpg"],
+    skmei2420g: ["images/skmei2420g-1.jpg", "images/skmei2420g-2.jpg"],
+    skmei2237b: [],
+    mtpv006l:   ["images/mtpv006l-1.jpg", "images/mtpv006l-2.jpg"],
+    mtpv006d:   ["images/mtpv006d-1.jpg"],
+    f91wm7a:    ["images/f91wm7a-1.jpg", "images/f91wm7a-2.jpg"],
+    f91wm3a:    ["images/f91wm3a-1.jpg", "images/f91wm3a-2.jpg"],
+    efr303db:   []
+};
+
+const gallery = document.getElementById("modalGallery");
+const galleryDots = document.getElementById("galleryDots");
+let galleryImages = [];
+let galleryIndex = 0;
+
+function renderGallery() {
+    const src = galleryImages[galleryIndex];
+    const isPhoto = galleryIndex > 0;
+
+    modalImage.classList.add("is-fading");
+    setTimeout(function () {
+        modalImage.src = src;
+        modalImage.classList.toggle("is-photo", isPhoto);
+        gallery.classList.toggle("has-photo", isPhoto);
+        modalImage.classList.remove("is-fading");
+    }, galleryImages.length > 1 ? 150 : 0);
+
+    Array.prototype.forEach.call(galleryDots.children, function (dot, i) {
+        dot.classList.toggle("is-active", i === galleryIndex);
+    });
+}
+
+function goToPhoto(i) {
+    if (galleryImages.length < 2) return;
+    galleryIndex = (i + galleryImages.length) % galleryImages.length;
+    renderGallery();
+}
+
+function setupGallery(index) {
+    const product = products[index];
+    const extra = extraPhotos[botIds[index]] || [];
+    galleryImages = [product.image].concat(extra);
+    galleryIndex = 0;
+
+    galleryDots.innerHTML = "";
+    galleryImages.forEach(function (_, i) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "gallery-dot";
+        dot.setAttribute("aria-label", "Фото " + (i + 1));
+        dot.addEventListener("click", function () { goToPhoto(i); });
+        galleryDots.appendChild(dot);
+    });
+
+    gallery.classList.toggle("has-gallery", galleryImages.length > 1);
+
+    /* заранее подгружаем остальные фото, чтобы листалось без задержки */
+    extra.forEach(function (src) { new Image().src = src; });
+
+    renderGallery();
+}
+
+document.getElementById("galleryPrev").addEventListener("click", function () { goToPhoto(galleryIndex - 1); });
+document.getElementById("galleryNext").addEventListener("click", function () { goToPhoto(galleryIndex + 1); });
+
+/* свайп пальцем на телефоне */
+let touchStartX = null;
+gallery.addEventListener("touchstart", function (e) {
+    touchStartX = e.touches[0].clientX;
+}, { passive: true });
+gallery.addEventListener("touchend", function (e) {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) goToPhoto(galleryIndex + (dx < 0 ? 1 : -1));
+    touchStartX = null;
+});
+
 const modal = document.getElementById("message");
 const modalImage = document.getElementById("modalImage");
 const messageTitle = document.getElementById("messageTitle");
@@ -1924,8 +2120,8 @@ function showProduct(index) {
         return;
     }
 
-    modalImage.src = product.image;
     modalImage.alt = product.name;
+    setupGallery(index);
     messageTitle.textContent = product.name;
     messageDescription.textContent = product.description;
     messagePrice.textContent = product.price;
@@ -1964,6 +2160,9 @@ modal.addEventListener("click", function (event) {
 
 document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") closeMessage();
+    if (!modal.classList.contains("message--active")) return;
+    if (event.key === "ArrowLeft") goToPhoto(galleryIndex - 1);
+    if (event.key === "ArrowRight") goToPhoto(galleryIndex + 1);
 });
 </script>
 
