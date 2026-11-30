@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Оригинальные часы в Ташкенте — Casio, Edifice, SKMEI | Blackdial.uz</title>
-<meta name="description" content="Купить оригинальные часы Casio, Edifice и SKMEI в Ташкенте от 250 000 сум. Живые фото, доставка по Ташкенту, заказ за 1 минуту в Telegram-боте. Original soatlar Toshkentda.">
+<meta name="description" content="Купить оригинальные часы Casio, Edifice и SKMEI в Ташкенте от 250 000 сум. Живые фото, доставка по всему Узбекистану, заказ за 1 минуту в Telegram-боте. Original soatlar Toshkentda.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://blackdial.uz/">
 <meta name="theme-color" content="#111113">
@@ -25,14 +25,14 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://blackdial.uz/">
 <meta property="og:title" content="Оригинальные часы в Ташкенте — Blackdial.uz">
-<meta property="og:description" content="Casio, Edifice, SKMEI от 250 000 сум. Живые фото, доставка по Ташкенту, заказ в Telegram.">
+<meta property="og:description" content="Casio, Edifice, SKMEI от 250 000 сум. Живые фото, доставка по Узбекистану, заказ в Telegram.">
 <meta property="og:image" content="https://blackdial.uz/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Blackdial.uz — оригинальные часы в Ташкенте">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Оригинальные часы в Ташкенте — Blackdial.uz">
-<meta name="twitter:description" content="Casio, Edifice, SKMEI от 250 000 сум. Доставка по Ташкенту, заказ в Telegram.">
+<meta name="twitter:description" content="Casio, Edifice, SKMEI от 250 000 сум. Доставка по Узбекистану, заказ в Telegram.">
 <meta name="twitter:image" content="https://blackdial.uz/images/og-image.jpg">
 
 <!-- =========================
@@ -59,10 +59,10 @@
       "url": "https://blackdial.uz/",
       "logo": "https://blackdial.uz/images/favicon-512.png",
       "image": "https://blackdial.uz/images/og-image.jpg",
-      "description": "Магазин оригинальных наручных часов Casio, Edifice и SKMEI в Ташкенте с доставкой по городу.",
+      "description": "Магазин оригинальных наручных часов Casio, Edifice и SKMEI в Ташкенте с доставкой по всему Узбекистану.",
       "telephone": "+998974048534",
       "address": {"@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ"},
-      "areaServed": {"@type": "City", "name": "Ташкент"},
+      "areaServed": {"@type": "Country", "name": "Узбекистан"},
       "currenciesAccepted": "UZS",
       "contactPoint": {"@type": "ContactPoint", "telephone": "+998974048534", "contactType": "sales", "areaServed": "UZ", "availableLanguage": ["Russian", "Uzbek"]},
       "sameAs": [
@@ -1075,6 +1075,109 @@
     }
 
     /* =========================
+       ПРЕИМУЩЕСТВА В HERO
+    ========================= */
+
+    .hero-badges {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px 9px 13px;
+        border: 1px solid rgba(25,25,27,0.10);
+        border-radius: 999px;
+        background: rgba(255,255,255,0.82);
+        backdrop-filter: blur(6px);
+        color: var(--black);
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .hero-badge svg {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 17px;
+        fill: none;
+        stroke: var(--orange);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* =========================
+       ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА
+    ========================= */
+
+    .lang-switch {
+        order: 2;
+        margin-left: auto;
+        margin-right: 35px;
+
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+
+        border: 1px solid rgba(25,25,27,0.14);
+        border-radius: 999px;
+        background: rgba(255,255,255,0.82);
+        box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .header .nav {
+        order: 3;
+    }
+
+    .lang-switch button {
+        min-width: 38px;
+        padding: 9px 11px;
+
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--gray);
+
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+    .lang-switch button:hover {
+        color: var(--orange);
+    }
+
+    .lang-switch button.is-active {
+        background: var(--black);
+        color: #fff;
+    }
+
+    @media (max-width: 650px) {
+        .lang-switch {
+            margin-right: 0;
+        }
+
+        .lang-switch button {
+            min-width: 34px;
+            padding: 8px 10px;
+            font-size: 10px;
+        }
+
+        .hero-badge {
+            font-size: 12px;
+            padding: 8px 14px 8px 11px;
+        }
+    }
+
+    /* =========================
        MOBILE
     ========================= */
 
@@ -1324,6 +1427,11 @@
 
     </a>
 
+    <div class="lang-switch" role="group" aria-label="Язык / Til">
+        <button type="button" data-lang="ru" class="is-active" aria-pressed="true">RU</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+    </div>
+
 
     <nav class="nav">
 
@@ -1392,6 +1500,17 @@
                 и стиль в каждой детали.
             </p>
 
+            <div class="hero-badges">
+                <span class="hero-badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8.6 7.5 10 4.3-1.4 7.5-5.3 7.5-10V5.6Z"/><path d="m8.6 12 2.4 2.4 4.6-4.8"/></svg>
+                    <span class="hero-badge__text">Оригинал</span>
+                </span>
+                <span class="hero-badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 9.5h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+                    <span class="hero-badge__text">Доставка по Узбекистану</span>
+                </span>
+            </div>
+
 
             <div class="hero-buttons">
 
@@ -1408,7 +1527,7 @@
                     target="_blank" rel="noopener noreferrer"
                 >
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.4 18.6 19c-.2 1-0.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13.2l-4.5-1.4c-1-.3-1-1 .2-1.5L20.5 3.7c.8-.3 1.5.2 1.2.7Z"/></svg>
-                    Заказать в Telegram
+                    <span class="hero-bot-text">Заказать в Telegram</span>
                 </a>
 
 
@@ -2180,8 +2299,8 @@ function showProduct(index) {
     modalImage.alt = product.name;
     setupGallery(index);
     messageTitle.textContent = product.name;
-    messageDescription.textContent = product.description;
-    messagePrice.textContent = product.price;
+    messageDescription.textContent = currentLang === "uz" ? productDescriptionsUz[index] : product.description;
+    messagePrice.textContent = localizePrice(product.price);
 
     /* Ссылка сразу открывает эту модель в боте */
     if (messageBotLink) {
@@ -2221,6 +2340,119 @@ document.addEventListener("keydown", function (event) {
     if (event.key === "ArrowLeft") goToPhoto(galleryIndex - 1);
     if (event.key === "ArrowRight") goToPhoto(galleryIndex + 1);
 });
+
+
+/* =========================
+   ЯЗЫК САЙТА: RU / UZ
+   Русский текст берётся прямо из страницы, узбекский — ниже.
+   Ссылка сразу на узбекском: https://blackdial.uz/?lang=uz
+========================= */
+
+const productDescriptionsUz = [
+    "Har kuni taqish uchun amaliy dizayndagi Casio sport soati.",
+    "Vaqtni analog va raqamli ko'rsatadigan klassik Casio modeli.",
+    "Tiffany rangli ajoyib siferblatli zamonaviy SKMEI 2420 modeli.",
+    "Nafis kulrang siferblatli universal SKMEI 2420 modeli.",
+    "Chiroyli ko'k siferblatli nafis SKMEI 2237 modeli.",
+    "Oq siferblatli va charm tasmali klassik Casio modeli.",
+    "Kumush rang metall bilaguzukli klassik Casio soati — har kun uchun universal model.",
+    "Noyob kumush rangdagi afsonaviy Casio F-91 modeli. Odatiy variantlardan ajralib turadigan lakonik dizayn.",
+    "Yashil rangdagi afsonaviy Casio F-91 elektron soati. Har kuni taqish uchun yengil va taniqli model.",
+    "Ifodali yashil siferblat va metall bilaguzukli Casio Edifice kolleksiyasidagi erkaklar soati."
+];
+
+/* [CSS-селектор, узбекский текст] — если элементов несколько, текст — массив по порядку */
+const I18N_UZ = [
+    [".nav .bot-link span", "Bot-do'kon"],
+    [".nav .catalog-link", "KATALOG"],
+    [".hero h1", "VAQT\n                <span>BU USLUB</span>"],
+    [".hero-text", "Xarakter, sifat va har bir detaldagi uslubni qadrlaydiganlar uchun original soatlar."],
+    [".hero-badge__text", ["Original", "O'zbekiston bo'ylab yetkazib berish"]],
+    [".hero .main-button", "Katalogni ko'rish"],
+    [".hero-bot-text", "Telegramda buyurtma berish"],
+    [".phone-link span", "BUYURTMA VA MASLAHAT"],
+    [".catalog .section-label", "KATALOG"],
+    [".catalog .section-heading h2", "Bizning modellar"],
+    [".catalog .section-heading p", "Modelni tanlang va batafsil ma'lumot oling"],
+    [".product-card__info p", [
+        "Casio sport soati",
+        "Klassik analog-raqamli soat",
+        "Tiffany rangli siferblatli zamonaviy soat",
+        "Kulrang siferblatli universal model",
+        "Ko'k siferblatli nafis soat",
+        "Charm tasmali klassik soat",
+        "Kumush rang metall bilaguzukli klassik Casio soati",
+        "Noyob kumush rangdagi afsonaviy F-91 modeli",
+        "Original yashil rangdagi afsonaviy elektron soat",
+        "Ifodali yashil siferblatli erkaklar Edifice soati"
+    ]],
+    [".product-button", "Batafsil"],
+    [".about h2", "Vaqt —\n                bu detal"],
+    [".about p", "Black.Dial.UZ — Toshkentdagi soatlar do'koni. Katalogimizda har kungi uslub va maxsus kunlar uchun erkaklar va ayollar qo'l soatlari bor. Mos modelni tanlang, narxini biling va O'zbekiston bo'ylab yetkazib berish bilan buyurtma bering. Black.Dial.UZ obrazingizni ta'kidlaydigan zamonaviy soatlarni tanlashga yordam beradi."],
+    ["#messageBotLink", "Telegramda buyurtma berish"],
+    [".modal__actions .bot-button", "Qo'ng'iroq qilish"],
+    [".modal__hint", "Bot aynan shu modelni ochadi — savatga qo'shing va bir daqiqada buyurtma bering."],
+    [".footer-tagline", "Vaqtning o'z uslubi bor. Xarakteringizni ta'kidlaydigan va obrazingizni to'ldiradigan soatlarni tanlang."],
+    [".footer-heading", ["NAVIGATSIYA", "BIZ BILAN BOG'LANISH"]],
+    [".footer-links a[href='#top']", "Bosh sahifa"],
+    [".footer-links a[href='#catalog']", "Soatlar katalogi"],
+    [".footer-links a[href='https://t.me/BlackDialShopBot']", "Telegram-botda buyurtma berish"],
+    [".footer-bottom span", ["© 2026 <strong>Black.Dial.UZ</strong>. Barcha huquqlar himoyalangan.", "Original soatlar · O'zbekiston"]],
+    [".bot-float__label", "Telegram-botda buyurtma berish"]
+];
+
+let currentLang = "ru";
+
+function localizePrice(text) {
+    return currentLang === "uz" ? text.replace("сум", "so'm") : text.replace("so'm", "сум");
+}
+
+function setLang(lang) {
+    currentLang = lang === "uz" ? "uz" : "ru";
+
+    I18N_UZ.forEach(function (entry) {
+        const elements = document.querySelectorAll(entry[0]);
+        elements.forEach(function (el, i) {
+            if (el.dataset.ru === undefined) el.dataset.ru = el.innerHTML;
+            const uz = Array.isArray(entry[1]) ? entry[1][i] : entry[1];
+            if (uz === undefined) return;
+            el.innerHTML = currentLang === "uz" ? uz : el.dataset.ru;
+        });
+    });
+
+    document.querySelectorAll(".product-price, #messagePrice").forEach(function (el) {
+        el.textContent = localizePrice(el.textContent);
+    });
+
+    const shown = document.getElementById("message").classList.contains("message--active");
+    if (shown) {
+        const i = products.findIndex(function (p) { return p.name === messageTitle.textContent; });
+        if (i >= 0) messageDescription.textContent = currentLang === "uz" ? productDescriptionsUz[i] : products[i].description;
+    }
+
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+        const active = btn.dataset.lang === currentLang;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    try { localStorage.setItem("lang", currentLang); } catch (e) { /* приватный режим */ }
+}
+
+document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+    btn.addEventListener("click", function () { setLang(btn.dataset.lang); });
+});
+
+(function initLang() {
+    let lang = null;
+    try { lang = new URLSearchParams(location.search).get("lang"); } catch (e) { /* старый браузер */ }
+    if (!lang) {
+        try { lang = localStorage.getItem("lang"); } catch (e) { /* приватный режим */ }
+    }
+    if (!lang && (navigator.language || "").toLowerCase().indexOf("uz") === 0) lang = "uz";
+    if (lang === "uz") setLang("uz");
+})();
 </script>
 
 </body>
