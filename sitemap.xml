@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://blackdial.uz/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://blackdial.uz/images/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/MRW.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/AW48.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/tif.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/gray.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/blue.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/mtp.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/mtp-v006d.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/f91wm.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/f91wm-3a.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/efr-303db-3avup.png</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/mrw230h-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/aw48he-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/mtpv006l-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/mtpv006d-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/f91wm7a-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/f91wm3a-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://blackdial.uz/images/efr303db-1.jpg</image:loc></image:image>
   </url>
 </urlset>
