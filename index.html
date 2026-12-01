@@ -160,6 +160,41 @@
        HEADER
     ========================= */
 
+    /* Новогодняя акция — полоса над шапкой (сама скрывается после 20.12.2026) */
+    .promo-bar {
+        display: block;
+        padding: 11px 6%;
+        background: #111113;
+        color: #fff;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.45;
+        text-decoration: none;
+        letter-spacing: 0.2px;
+    }
+
+    .promo-bar strong {
+        color: #ff6c18;
+    }
+
+    .promo-bar__more {
+        margin-left: 6px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+    }
+
+    .promo-bar:hover .promo-bar__more {
+        color: #ff6c18;
+    }
+
+    @media (max-width: 600px) {
+        .promo-bar {
+            font-size: 12.5px;
+            padding: 9px 4%;
+        }
+    }
+
     .header {
         position: relative;
         z-index: 100;
@@ -1406,6 +1441,12 @@
 </head>
 <body>
 
+<!-- Новогодняя акция (скрывается скриптом после 20 декабря 2026) -->
+<a class="promo-bar" id="promoBar" href="https://t.me/BlackDialShopBot" target="_blank" rel="noopener">
+    <span class="promo-bar__text">🎄 <strong>До 20 декабря:</strong> при заказе от 700 000 сум — бесплатная доставка по Ташкенту + подарочная упаковка 🎁</span>
+    <span class="promo-bar__more">Заказать</span>
+</a>
+
 <!-- =========================
      HEADER
 ========================= -->
@@ -2400,8 +2441,17 @@ const I18N_UZ = [
     [".footer-links a[href='#catalog']", "Soatlar katalogi"],
     [".footer-links a[href='https://t.me/BlackDialShopBot']", "Telegram-botda buyurtma berish"],
     [".footer-bottom span", ["© 2026 <strong>Black.Dial.UZ</strong>. Barcha huquqlar himoyalangan.", "Original soatlar · O'zbekiston"]],
-    [".bot-float__label", "Telegram-botda buyurtma berish"]
+    [".bot-float__label", "Telegram-botda buyurtma berish"],
+    [".promo-bar__text", "🎄 <strong>20-dekabrgacha:</strong> 700 000 so'mdan buyurtmaga — Toshkent bo'ylab bepul yetkazib berish + sovg'a qadog'i 🎁"],
+    [".promo-bar__more", "Buyurtma berish"]
 ];
+
+/* Новогодняя акция заканчивается 20.12.2026 (по Ташкенту, UTC+5) — после этого полоса исчезает */
+(function hidePromoAfterEnd() {
+    const bar = document.getElementById("promoBar");
+    const promoEnd = Date.UTC(2026, 11, 20, 19, 0, 0); // 21.12.2026 00:00 по Ташкенту
+    if (bar && Date.now() >= promoEnd) bar.remove();
+})();
 
 let currentLang = "ru";
 
