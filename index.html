@@ -162,36 +162,180 @@
 
     /* Новогодняя акция — полоса над шапкой (сама скрывается после 20.12.2026) */
     .promo-bar {
+        position: relative;
         display: block;
-        padding: 11px 6%;
-        background: #111113;
+        overflow: hidden;
+        padding: 17px 6% 14px;
+        background: radial-gradient(120% 260% at 50% 0%, #17573c 0%, #0c2f21 45%, #07170f 100%);
+        box-shadow: inset 0 -2px 0 rgba(244, 196, 92, 0.55);
         color: #fff;
-        text-align: center;
         font-size: 14px;
         line-height: 1.45;
         text-decoration: none;
         letter-spacing: 0.2px;
     }
 
-    .promo-bar strong {
-        color: #ff6c18;
+    /* гирлянда сверху: две «нитки» огоньков мигают по очереди */
+    .promo-bar__lights,
+    .promo-bar__lights::before,
+    .promo-bar__lights::after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 9px;
+        pointer-events: none;
     }
 
-    .promo-bar__more {
-        margin-left: 6px;
-        text-decoration: underline;
-        text-underline-offset: 3px;
+    .promo-bar__lights::before,
+    .promo-bar__lights::after {
+        content: "";
+    }
+
+    .promo-bar__lights::before {
+        background:
+            radial-gradient(circle, #ff4d4d 3px, transparent 3.6px) 0 1px / 64px 9px repeat-x,
+            radial-gradient(circle, #4ade80 3px, transparent 3.6px) 32px 1px / 64px 9px repeat-x;
+        filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.55));
+        animation: promoTwinkle 1.4s ease-in-out infinite alternate;
+    }
+
+    .promo-bar__lights::after {
+        background:
+            radial-gradient(circle, #f4c45c 3px, transparent 3.6px) 16px 1px / 64px 9px repeat-x,
+            radial-gradient(circle, #60a5fa 3px, transparent 3.6px) 48px 1px / 64px 9px repeat-x;
+        filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.55));
+        animation: promoTwinkle 1.4s ease-in-out infinite alternate-reverse;
+    }
+
+    /* падающий снег */
+    .promo-bar__snow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.75;
+        background-image:
+            radial-gradient(circle, rgba(255, 255, 255, 0.95) 1.1px, transparent 1.8px),
+            radial-gradient(circle, rgba(255, 255, 255, 0.6) 1.5px, transparent 2.3px);
+        background-size: 90px 60px, 150px 90px;
+        background-position: 0 0, 40px 25px;
+        animation: promoSnow 14s linear infinite;
+    }
+
+    .promo-bar__inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        text-align: center;
+    }
+
+    .promo-bar__gift {
+        font-size: 22px;
+        line-height: 1;
+        display: inline-block;
+        animation: promoWiggle 2.6s ease-in-out infinite;
+    }
+
+    .promo-bar__label {
+        display: inline-block;
+        margin-right: 8px;
+        color: #f4c45c;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+    }
+
+    .promo-bar__text strong {
+        color: #f4c45c;
+    }
+
+    .promo-bar__days {
+        padding: 4px 11px;
+        border: 1px solid rgba(244, 196, 92, 0.6);
+        border-radius: 999px;
+        color: #f4c45c;
+        font-size: 12.5px;
+        font-weight: 700;
         white-space: nowrap;
     }
 
+    .promo-bar__more {
+        padding: 7px 17px;
+        border-radius: 999px;
+        background: #ff6c18;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow: 0 4px 14px rgba(255, 108, 24, 0.35);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
     .promo-bar:hover .promo-bar__more {
-        color: #ff6c18;
+        background: #ff7f36;
+        transform: translateY(-1px);
+    }
+
+    @keyframes promoTwinkle {
+        from { opacity: 1; }
+        to { opacity: 0.25; }
+    }
+
+    @keyframes promoSnow {
+        to { background-position: 30px 60px, 100px 115px; }
+    }
+
+    @keyframes promoWiggle {
+        0%, 70%, 100% { transform: rotate(0); }
+        78% { transform: rotate(-12deg); }
+        86% { transform: rotate(10deg); }
+        93% { transform: rotate(-5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .promo-bar__lights::before,
+        .promo-bar__lights::after,
+        .promo-bar__snow,
+        .promo-bar__gift {
+            animation: none;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .promo-bar__gift {
+            display: none;
+        }
     }
 
     @media (max-width: 600px) {
         .promo-bar {
             font-size: 12.5px;
-            padding: 9px 4%;
+            padding: 15px 4% 12px;
+        }
+
+        .promo-bar__inner {
+            gap: 7px 10px;
+        }
+
+        .promo-bar__label {
+            display: block;
+            margin: 0 0 2px;
+            font-size: 11px;
+        }
+
+        .promo-bar__days {
+            font-size: 11.5px;
+            padding: 3px 9px;
+        }
+
+        .promo-bar__more {
+            font-size: 12px;
+            padding: 6px 14px;
         }
     }
 
@@ -1443,8 +1587,14 @@
 
 <!-- Новогодняя акция (скрывается скриптом после 20 декабря 2026) -->
 <a class="promo-bar" id="promoBar" href="https://t.me/BlackDialShopBot" target="_blank" rel="noopener">
-    <span class="promo-bar__text">🎄 <strong>До 20 декабря:</strong> при заказе от 700 000 сум — бесплатная доставка по Ташкенту + подарочная упаковка 🎁</span>
-    <span class="promo-bar__more">Заказать</span>
+    <span class="promo-bar__lights" aria-hidden="true"></span>
+    <span class="promo-bar__snow" aria-hidden="true"></span>
+    <span class="promo-bar__inner">
+        <span class="promo-bar__gift" aria-hidden="true">🎁</span>
+        <span class="promo-bar__text"><b class="promo-bar__label">🎄 Новогодняя акция</b>При заказе от <strong>700 000 сум</strong> — бесплатная доставка по Ташкенту и подарочная упаковка</span>
+        <span class="promo-bar__days" id="promoDays">до 20 декабря</span>
+        <span class="promo-bar__more">Заказать</span>
+    </span>
 </a>
 
 <!-- =========================
@@ -2442,16 +2592,31 @@ const I18N_UZ = [
     [".footer-links a[href='https://t.me/BlackDialShopBot']", "Telegram-botda buyurtma berish"],
     [".footer-bottom span", ["© 2026 <strong>Black.Dial.UZ</strong>. Barcha huquqlar himoyalangan.", "Original soatlar · O'zbekiston"]],
     [".bot-float__label", "Telegram-botda buyurtma berish"],
-    [".promo-bar__text", "🎄 <strong>20-dekabrgacha:</strong> 700 000 so'mdan buyurtmaga — Toshkent bo'ylab bepul yetkazib berish + sovg'a qadog'i 🎁"],
+    [".promo-bar__text", "<b class=\"promo-bar__label\">🎄 Yangi yil aksiyasi</b><strong>700 000 so'm</strong>dan buyurtmaga — Toshkent bo'ylab bepul yetkazib berish va sovg'a qadog'i"],
     [".promo-bar__more", "Buyurtma berish"]
 ];
 
 /* Новогодняя акция заканчивается 20.12.2026 (по Ташкенту, UTC+5) — после этого полоса исчезает */
+const PROMO_END = Date.UTC(2026, 11, 20, 19, 0, 0); // 21.12.2026 00:00 по Ташкенту
 (function hidePromoAfterEnd() {
     const bar = document.getElementById("promoBar");
-    const promoEnd = Date.UTC(2026, 11, 20, 19, 0, 0); // 21.12.2026 00:00 по Ташкенту
-    if (bar && Date.now() >= promoEnd) bar.remove();
+    if (bar && Date.now() >= PROMO_END) bar.remove();
 })();
+
+/* Счётчик «Осталось N дней» на полосе акции (вызывается из setLang и при загрузке) */
+function updatePromoDays(lang) {
+    const el = document.getElementById("promoDays");
+    if (!el) return;
+    const days = Math.ceil((PROMO_END - Date.now()) / 86400000);
+    if (days <= 0) return;
+    if (lang === "uz") {
+        el.textContent = days === 1 ? "Oxirgi kun!" : days + " kun qoldi";
+        return;
+    }
+    const n10 = days % 10, n100 = days % 100;
+    const word = n10 === 1 && n100 !== 11 ? "день" : (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? "дня" : "дней");
+    el.textContent = days === 1 ? "Последний день!" : "Осталось " + days + " " + word;
+}
 
 let currentLang = "ru";
 
@@ -2490,6 +2655,7 @@ function setLang(lang) {
     });
 
     try { localStorage.setItem("lang", currentLang); } catch (e) { /* приватный режим */ }
+    updatePromoDays(currentLang); // акция (убрать вместе с полосой)
 }
 
 document.querySelectorAll(".lang-switch button").forEach(function (btn) {
@@ -2504,6 +2670,7 @@ document.querySelectorAll(".lang-switch button").forEach(function (btn) {
     }
     if (!lang && (navigator.language || "").toLowerCase().indexOf("uz") === 0) lang = "uz";
     if (lang === "uz") setLang("uz");
+    else updatePromoDays("ru"); // акция (убрать вместе с полосой)
 })();
 </script>
 
