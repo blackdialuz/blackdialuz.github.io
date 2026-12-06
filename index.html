@@ -2426,8 +2426,36 @@
     /* =========================
        ПЛАВНОСТЬ (2026-12-06)
     ========================= */
-    /* фон не «прилипает» к экрану: fixed заставлял перерисовывать всю страницу при каждой прокрутке */
-    body { background-attachment: scroll; }
+    /* Фото-фон: отдельный слой размером с экран. Выглядит как раньше (фото на весь экран),
+       но браузер не перерисовывает страницу при прокрутке — слой просто стоит на месте. */
+    /* цвет фона даёт html (см. выше); у body фон прозрачный, иначе он закроет слой с фото */
+    body { background-image: none; background-color: transparent; }
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            linear-gradient(90deg,
+                rgba(11,11,12,0.97) 0%,
+                rgba(11,11,12,0.88) 32%,
+                rgba(11,11,12,0.55) 62%,
+                rgba(11,11,12,0.25) 100%),
+            url("images/fon.webp") center / cover no-repeat;
+        transform: translateZ(0);
+    }
+    @media (max-width: 650px) {
+        body { background-image: none; }
+        body::before {
+            background:
+                linear-gradient(180deg,
+                    rgba(11,11,12,0.94) 0%,
+                    rgba(11,11,12,0.90) 60%,
+                    rgba(11,11,12,0.80) 100%),
+                url("images/fon.webp") 65% center / cover no-repeat;
+        }
+    }
 
     /* шапка без размытия под собой (blur пересчитывается на каждом кадре прокрутки) */
     .header {
