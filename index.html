@@ -8,7 +8,7 @@
 <meta name="description" content="Купить оригинальные часы Casio, Edifice и SKMEI в Ташкенте от 160 000 сум. Живые фото, доставка по всему Узбекистану, заказ за 1 минуту в Telegram-боте. Original soatlar Toshkentda.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://blackdial.uz/">
-<meta name="theme-color" content="#111113">
+<meta name="theme-color" content="#0b0b0c">
 
 <!-- =========================
      ИКОНКИ (тёмный фон — чтобы в Google не была белой)
@@ -2004,6 +2004,413 @@
     }
 
 </style>
+<style id="uiux-polish">
+    /* UI/UX polish (UI UX Pro Max, 2026-12-06): фокус, карточки каталога, цены */
+    :focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 3px;
+    }
+
+    a, button { touch-action: manipulation; }
+
+    .product-card {
+        border-radius: 16px;
+        border-color: rgba(25,25,27,0.06);
+        box-shadow: 0 1px 2px rgba(25,25,27,0.04);
+    }
+
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 50px rgba(25,25,27,0.10);
+    }
+
+    .product-card__photo {
+        position: relative;
+        background:
+            radial-gradient(110% 85% at 50% 30%, #fdfdfb 0%, #f0f0eb 55%, #e5e5df 100%);
+    }
+
+    .product-card__photo::after {
+        content: "";
+        position: absolute;
+        left: 24%;
+        right: 24%;
+        bottom: 22px;
+        height: 18px;
+        background: radial-gradient(closest-side, rgba(25,25,27,0.16), transparent);
+        pointer-events: none;
+    }
+
+    .product-image {
+        position: relative;
+        z-index: 1;
+        mix-blend-mode: multiply; /* белый фон фото сливается с фоном карточки */
+    }
+
+    .product-number {
+        color: var(--orange);
+        letter-spacing: 0.14em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .product-card h3 {
+        letter-spacing: -0.02em;
+    }
+
+    .product-price {
+        font-size: 23px;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .product-button {
+        border-radius: 12px;
+        transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .product-button::after {
+        content: "→";
+        display: inline-block;
+        margin-left: 8px;
+        transition: transform 0.2s ease;
+    }
+
+    .product-button:hover::after {
+        transform: translateX(4px);
+    }
+
+    .product-button:active {
+        transform: scale(0.98);
+    }
+
+    /* Единый стиль кнопок: как в шапке и блоке доставки — скруглённые */
+    .hero .main-button,
+    .hero .bot-button,
+    .modal__actions .order-button,
+    .modal__actions .bot-button {
+        border-radius: 12px;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .hero .main-button:active,
+    .hero .bot-button:active,
+    .modal__actions .order-button:active,
+    .modal__actions .bot-button:active {
+        transform: scale(0.98);
+    }
+
+    /* Окно товара: скругление, студийный фон под фото */
+    .product-modal {
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.35);
+    }
+
+    .modal__image {
+        background:
+            radial-gradient(110% 85% at 50% 35%, #fdfdfb 0%, #f0f0eb 55%, #e5e5df 100%);
+    }
+
+    .modal__image img {
+        mix-blend-mode: multiply;
+    }
+
+    .modal__price {
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+    }
+
+    /* Точки галереи маленькие — увеличиваем зону нажатия, вид не меняется */
+    .gallery-dot {
+        position: relative;
+    }
+
+    .gallery-dot::after {
+        content: "";
+        position: absolute;
+        inset: -10px -5px;
+    }
+
+    @media (max-width: 650px) {
+        .product-modal {
+            border-radius: 20px;
+        }
+    }
+
+    /* =========================
+       ЧЁРНЫЙ СТИЛЬ (2026-12-06)
+    ========================= */
+    :root {
+        --bg: #0b0b0c;
+        --surface: #141416;
+        --surface-2: #1c1c1f;
+        --line: rgba(255,255,255,0.09);
+        --text: #f4f4f2;
+        --muted: #a5a4ac;
+        color-scheme: dark;
+    }
+
+    body {
+        color: var(--text);
+        background-color: var(--bg);
+        background-image:
+            linear-gradient(90deg,
+                rgba(11,11,12,0.97) 0%,
+                rgba(11,11,12,0.88) 32%,
+                rgba(11,11,12,0.55) 62%,
+                rgba(11,11,12,0.25) 100%),
+            url("images/fon.png");
+    }
+
+    /* Шапка */
+    .header {
+        background: rgba(11,11,12,0.82);
+        border-bottom: 1px solid var(--line);
+        color: var(--text);
+    }
+
+    .logo img { filter: invert(1); }
+
+    .lang-switch,
+    .social-link.telegram-link,
+    .social-link.instagram-link {
+        background: rgba(255,255,255,0.06);
+        border-color: var(--line);
+        color: var(--text);
+    }
+
+    .lang-switch button { color: var(--muted); }
+    .lang-switch button.is-active { background: var(--text); color: var(--bg); }
+
+    .social-link.bot-link,
+    .catalog-link {
+        background: var(--text);
+        color: var(--bg);
+    }
+
+    /* Анимация кнопок в шапке (раньше при наведении становились чёрными — на чёрном фоне не видно) */
+    .nav .catalog-link {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid var(--line);
+        color: var(--text);
+    }
+
+    .nav .social-link,
+    .nav .catalog-link {
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease,
+                    border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav .social-link svg {
+        transition: transform 0.25s ease;
+    }
+
+    .nav .telegram-link:hover {
+        background: #229ed9;
+        border-color: #229ed9;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(34,158,217,0.35);
+    }
+
+    .nav .instagram-link:hover {
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(225,48,108,0.35);
+    }
+
+    .nav .bot-link:hover,
+    .nav .catalog-link:hover {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(255,108,24,0.35);
+    }
+
+    .nav .social-link:hover svg {
+        transform: scale(1.12) rotate(-8deg);
+    }
+
+    .nav .social-link:active,
+    .nav .catalog-link:active {
+        transform: translateY(0) scale(0.97);
+    }
+
+    /* Финальные штрихи чёрной версии */
+    html {
+        scrollbar-color: #2c2c30 var(--bg);
+        background: var(--bg);
+    }
+
+    ::selection {
+        background: var(--orange);
+        color: #ffffff;
+    }
+
+    /* «ИМЕЕТ СТИЛЬ» — металл, как корпус часов (статично, без анимации) */
+    .hero h1 span {
+        background: linear-gradient(180deg, #f4f4f2 0%, #b9b8bf 45%, #6f6e76 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .delivery {
+        border-top: 1px solid var(--line);
+    }
+
+    .product-card {
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .product-card:hover .product-price {
+        color: #ffffff;
+    }
+
+    /* Читаемость: серый текст на чёрном был слишком тёмным */
+    :root { --gray: var(--muted); }
+
+    .phone-link span,
+    .delivery-steps__title { color: var(--muted); }
+
+    .footer-bottom,
+    .footer-bottom span { color: #9d9ca4; }
+
+    .promo-bar__more { color: #111113; }
+
+    .delivery-cta__button { background: #1670a6; }
+    .delivery-cta__button:hover { background: #229ed9; }
+
+    .delivery-card__tag { color: #ff8a45; }
+
+    /* На телефоне текст главного экрана идёт поверх светлой части фото — затемняем сильнее */
+    @media (max-width: 650px) {
+        body {
+            background-image:
+                linear-gradient(180deg,
+                    rgba(11,11,12,0.94) 0%,
+                    rgba(11,11,12,0.90) 60%,
+                    rgba(11,11,12,0.80) 100%),
+                url("images/fon.png");
+        }
+    }
+
+    /* Главный экран */
+    .hero,
+    .hero h1 { color: var(--text); }
+    .hero h1 span { color: #8e8d95; }
+    .hero p { color: var(--muted); }
+
+    .hero-badge {
+        background: rgba(255,255,255,0.06);
+        border-color: var(--line);
+        color: var(--text);
+    }
+
+    .hero .main-button,
+    .modal__actions .order-button,
+    .delivery-more,
+    .product-button {
+        background: var(--text);
+        color: var(--bg);
+    }
+
+    .hero .main-button:hover,
+    .modal__actions .order-button:hover,
+    .delivery-more:hover,
+    .product-button:hover {
+        background: var(--orange);
+        color: #ffffff;
+    }
+
+    .hero .bot-button,
+    .modal__actions .bot-button {
+        border-color: rgba(255,255,255,0.28);
+        color: var(--text);
+    }
+
+    .hero .bot-button:hover,
+    .modal__actions .bot-button:hover {
+        border-color: var(--text);
+        background: rgba(255,255,255,0.06);
+    }
+
+    .phone-link { color: var(--text); }
+
+    /* Каталог */
+    .catalog { background: var(--bg); color: var(--text); }
+    .section-heading h2 { color: var(--text); }
+    .section-heading p { color: var(--muted); }
+
+    .product-card {
+        background: var(--surface);
+        border-color: var(--line);
+        box-shadow: none;
+    }
+
+    .product-card:hover {
+        border-color: rgba(255,108,24,0.45);
+        box-shadow: 0 24px 50px rgba(0,0,0,0.55);
+    }
+
+    .product-card h3,
+    .product-price { color: var(--text); }
+    .product-card p { color: var(--muted); }
+
+    /* Фото: светлый «лайтбокс» внутри тёмной карточки */
+    .product-card__photo {
+        margin: 10px 10px 0;
+        border-radius: 12px;
+    }
+
+    /* Доставка */
+    .delivery { background: #101012; color: var(--text); }
+
+    .delivery-short__item,
+    .delivery-card,
+    .delivery-cta {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--text);
+    }
+
+    .delivery-short__item--accent,
+    .delivery-card--accent {
+        background: var(--surface-2);
+        border-color: rgba(255,108,24,0.45);
+    }
+
+    .delivery-short__text,
+    .delivery-card p,
+    .delivery-step__text,
+    .delivery-cta__text { color: var(--muted); }
+
+    .delivery-card__icon { background: var(--surface-2); color: var(--text); }
+    .delivery-short__item--accent .delivery-card__icon,
+    .delivery-card--accent .delivery-card__icon { background: var(--orange); color: #ffffff; }
+
+    .delivery-modal__box { background: #0f0f11; color: var(--text); }
+    .delivery-modal__close { background: var(--surface-2); color: var(--text); }
+    .delivery-step { color: var(--text); }
+
+    /* Окно товара */
+    .product-modal { background: var(--surface); color: var(--text); }
+    .modal__info { color: var(--text); }
+    .modal__hint { color: var(--muted); }
+    .message__close { background: rgba(20,20,22,0.85); color: var(--text); }
+    .message { background: rgba(0,0,0,0.72); }
+
+    @media (prefers-reduced-motion: reduce) {
+        .product-card,
+        .product-card:hover,
+        .product-card:hover .product-image,
+        .product-button::after {
+            transition: none;
+            transform: none;
+        }
+    }
+</style>
 </head>
 <body>
 
@@ -2216,10 +2623,6 @@
 
                 <div class="product-card__info">
 
-                    <span class="product-number">
-                        01
-                    </span>
-
                     <h3>
                         Casio MRW-230H-1E1
                     </h3>
@@ -2261,10 +2664,6 @@
 
 
                 <div class="product-card__info">
-
-                    <span class="product-number">
-                        02
-                    </span>
 
                     <h3>
                         Casio AW-48HE-7A
@@ -2308,10 +2707,6 @@
 
                 <div class="product-card__info">
 
-                    <span class="product-number">
-                        03
-                    </span>
-
                     <h3>
                         SKMEI 2420 Tiffany
                     </h3>
@@ -2354,10 +2749,6 @@
 
                 <div class="product-card__info">
 
-                    <span class="product-number">
-                        04
-                    </span>
-
                     <h3>
                         SKMEI 2420 Gray
                     </h3>
@@ -2398,10 +2789,6 @@
 
 
                 <div class="product-card__info">
-
-                    <span class="product-number">
-                        05
-                    </span>
 
                     <h3>
                         SKMEI 2237 Blue
@@ -2445,10 +2832,6 @@
 
                 <div class="product-card__info">
 
-                    <span class="product-number">
-                        06
-                    </span>
-
                     <h3>
                         Casio MTP-V006L-7BUDF
                     </h3>
@@ -2486,7 +2869,6 @@
                 </div>
 
                 <div class="product-card__info">
-                    <span class="product-number">07</span>
                     <h3>Casio MTP-V006D-7CUDF</h3>
                     <p>Классические часы Casio с серебристым металлическим браслетом</p>
                     <div class="product-price">550 000 сум</div>
@@ -2509,7 +2891,6 @@
                 </div>
 
                 <div class="product-card__info">
-                    <span class="product-number">08</span>
                     <h3>Casio F-91WM-7AJH</h3>
                     <p>Легендарная модель F-91 в редком серебряном цвете</p>
                     <div class="product-price">400 000 сум</div>
@@ -2526,7 +2907,6 @@
                     <img src="images/f91wm-3a.png" alt="Casio F-91WM-3A" class="product-image" loading="lazy" decoding="async">
                 </div>
                 <div class="product-card__info">
-                    <span class="product-number">09</span>
                     <h3>Casio F-91WM-3A</h3>
                     <p>Легендарные цифровые часы в оригинальном зелёном исполнении</p>
                     <div class="product-price">400 000 сум</div>
@@ -2540,7 +2920,6 @@
                     <img src="images/efr-303db-3avup.png" alt="Casio Edifice EFR-303DB-3AVUPR" class="product-image" loading="lazy" decoding="async">
                 </div>
                 <div class="product-card__info">
-                    <span class="product-number">10</span>
                     <h3>Casio Edifice EFR-303DB-3AVUPR</h3>
                     <p>Мужские часы Edifice с выразительным зелёным циферблатом</p>
                     <div class="product-price">4 250 000 сум</div>
