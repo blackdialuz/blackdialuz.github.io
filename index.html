@@ -138,7 +138,7 @@
                 rgba(255,255,255,0.65) 58%,
                 rgba(255,255,255,0.30) 100%
             ),
-            url("images/fon.png");
+            url("images/fon.webp");
 
         background-size: cover;
         background-position: center;
@@ -2102,7 +2102,13 @@
     /* Окно товара: скругление, студийный фон под фото */
     .product-modal {
         border-radius: 24px;
-        overflow: hidden;
+        /* прокрутка внутри окна (на телефоне и низких экранах); углы всё равно скругляются */
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 40px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
         box-shadow: 0 40px 100px rgba(0,0,0,0.35);
     }
 
@@ -2113,6 +2119,12 @@
 
     .modal__image img {
         mix-blend-mode: multiply;
+    }
+
+    /* живые фото — без наложения, иначе темнеют на тёмной подложке */
+    .modal__image img.is-photo,
+    .modal__image.has-photo img {
+        mix-blend-mode: normal;
     }
 
     .modal__price {
@@ -2159,7 +2171,7 @@
                 rgba(11,11,12,0.88) 32%,
                 rgba(11,11,12,0.55) 62%,
                 rgba(11,11,12,0.25) 100%),
-            url("images/fon.png");
+            url("images/fon.webp");
     }
 
     /* Шапка */
@@ -2292,7 +2304,7 @@
                     rgba(11,11,12,0.94) 0%,
                     rgba(11,11,12,0.90) 60%,
                     rgba(11,11,12,0.80) 100%),
-                url("images/fon.png");
+                url("images/fon.webp");
         }
     }
 
@@ -2409,6 +2421,45 @@
             transition: none;
             transform: none;
         }
+    }
+
+    /* =========================
+       ПЛАВНОСТЬ (2026-12-06)
+    ========================= */
+    /* фон не «прилипает» к экрану: fixed заставлял перерисовывать всю страницу при каждой прокрутке */
+    body { background-attachment: scroll; }
+
+    /* шапка без размытия под собой (blur пересчитывается на каждом кадре прокрутки) */
+    .header {
+        background: rgba(11,11,12,0.95);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    /* снег в акционной полосе двигаем через transform — это делает видеокарта, без перерисовки */
+    .promo-bar__snow {
+        inset: auto;
+        top: -180px;
+        left: 0;
+        right: 0;
+        height: calc(100% + 180px);
+        animation: promoSnowMove 14s linear infinite;
+        will-change: transform;
+    }
+
+    @keyframes promoSnowMove {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(0, 180px, 0); }
+    }
+
+    .promo-bar__lights::before,
+    .promo-bar__lights::after { will-change: opacity; }
+
+    /* затемнение за окнами — без размытия (тяжело для телефонов) */
+    .delivery-modal { background: rgba(6,6,8,.78); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .promo-bar__snow { animation: none; }
     }
 </style>
 </head>
@@ -2613,7 +2664,7 @@
 <div class="product-card__photo">
 
                     <img
-                        src="images/MRW.png"
+                        src="images/MRW.webp"
                         alt="Casio MRW-230H-1E1"
                         class="product-image" loading="lazy" decoding="async"
                     >
@@ -2655,7 +2706,7 @@
                 <div class="product-card__photo">
 
                     <img
-                        src="images/AW48.png"
+                        src="images/AW48.webp"
                         alt="Casio AW-48HE-7A"
                         class="product-image" loading="lazy" decoding="async"
                     >
@@ -2697,7 +2748,7 @@
                 <div class="product-card__photo">
 
                     <img
-                        src="images/tif.png"
+                        src="images/tif.webp"
                         alt="SKMEI 2420 Tiffany"
                         class="product-image" loading="lazy" decoding="async"
                     >
@@ -2739,7 +2790,7 @@
                 <div class="product-card__photo">
 
                     <img
-                        src="images/gray.png"
+                        src="images/gray.webp"
                         alt="SKMEI 2420 Gray"
                         class="product-image" loading="lazy" decoding="async"
                     >
@@ -2780,7 +2831,7 @@
                 <div class="product-card__photo">
 
                     <img
-                        src="images/blue.png"
+                        src="images/blue.webp"
                         alt="SKMEI 2237 Blue"
                         class="product-image" loading="lazy" decoding="async"
                     >
@@ -2822,7 +2873,7 @@
                 <div class="product-card__photo">
 
                     <img
-                        src="images/mtp.png"
+                        src="images/mtp.webp"
                         alt="Casio MTP-V006L-7BUDF"
                         class="product-image" loading="lazy" decoding="async"
                     >
@@ -2862,7 +2913,7 @@
 
                 <div class="product-card__photo">
                     <img
-                        src="images/mtp-v006d.png"
+                        src="images/mtp-v006d.webp"
                         alt="Casio MTP-V006D-7CUDF"
                         class="product-image" loading="lazy" decoding="async"
                     >
@@ -2884,7 +2935,7 @@
 
                 <div class="product-card__photo">
                     <img
-                        src="images/f91wm.png"
+                        src="images/f91wm.webp"
                         alt="Casio F-91WM-7AJH — редкий серебряный цвет"
                         class="product-image" loading="lazy" decoding="async"
                     >
@@ -2904,7 +2955,7 @@
             <!-- 09 -->
             <article class="product-card product-card--second">
                 <div class="product-card__photo">
-                    <img src="images/f91wm-3a.png" alt="Casio F-91WM-3A" class="product-image" loading="lazy" decoding="async">
+                    <img src="images/f91wm-3a.webp" alt="Casio F-91WM-3A" class="product-image" loading="lazy" decoding="async">
                 </div>
                 <div class="product-card__info">
                     <h3>Casio F-91WM-3A</h3>
@@ -2917,7 +2968,7 @@
             <!-- 10 -->
             <article class="product-card product-card--featured">
                 <div class="product-card__photo">
-                    <img src="images/efr-303db-3avup.png" alt="Casio Edifice EFR-303DB-3AVUPR" class="product-image" loading="lazy" decoding="async">
+                    <img src="images/efr-303db-3avup.webp" alt="Casio Edifice EFR-303DB-3AVUPR" class="product-image" loading="lazy" decoding="async">
                 </div>
                 <div class="product-card__info">
                     <h3>Casio Edifice EFR-303DB-3AVUPR</h3>
@@ -3245,61 +3296,61 @@ const products = [
     {
         name: "Casio MRW-230H-1E1",
         price: "700 000 сум",
-        image: "images/MRW.png",
+        image: "images/MRW.webp",
         description: "Спортивные часы Casio с практичным дизайном для повседневного использования."
     },
     {
         name: "Casio AW-48HE-7A",
         price: "530 000 сум",
-        image: "images/AW48.png",
+        image: "images/AW48.webp",
         description: "Классическая модель Casio с аналоговым и цифровым отображением времени."
     },
     {
         name: "SKMEI 2420 Tiffany",
         price: "160 000 сум",
-        image: "images/tif.png",
+        image: "images/tif.webp",
         description: "Стильная модель SKMEI 2420 с эффектным циферблатом цвета Tiffany."
     },
     {
         name: "SKMEI 2420 Gray",
         price: "160 000 сум",
-        image: "images/gray.png",
+        image: "images/gray.webp",
         description: "Универсальная модель SKMEI 2420 с элегантным серым циферблатом."
     },
     {
         name: "SKMEI 2237 Blue",
         price: "250 000 сум",
-        image: "images/blue.png",
+        image: "images/blue.webp",
         description: "Элегантная модель SKMEI 2237 с красивым синим циферблатом."
     },
     {
         name: "Casio MTP-V006L-7BUDF",
         price: "595 000 сум",
-        image: "images/mtp.png",
+        image: "images/mtp.webp",
         description: "Классическая модель Casio с белым циферблатом и кожаным ремешком."
     },
     {
         name: "Casio MTP-V006D-7CUDF",
         price: "550 000 сум",
-        image: "images/mtp-v006d.png",
+        image: "images/mtp-v006d.webp",
         description: "Классические часы Casio с серебристым металлическим браслетом — универсальная модель на каждый день."
     },
     {
         name: "Casio F-91WM-7AJH",
         price: "400 000 сум",
-        image: "images/f91wm.png",
+        image: "images/f91wm.webp",
         description: "Легендарная модель Casio F-91 в редком серебряном цвете. Лаконичный дизайн, который выделяется среди привычных вариантов."
     },
     {
         name: "Casio F-91WM-3A",
         price: "400 000 сум",
-        image: "images/f91wm-3a.png",
+        image: "images/f91wm-3a.webp",
         description: "Легендарные цифровые часы Casio F-91 в зелёном исполнении. Лёгкая и узнаваемая модель для повседневного использования."
     },
     {
         name: "Casio Edifice EFR-303DB-3AVUPR",
         price: "4 250 000 сум",
-        image: "images/efr-303db-3avup.png",
+        image: "images/efr-303db-3avup.webp",
         description: "Мужские часы из коллекции Casio Edifice с выразительным зелёным циферблатом и металлическим браслетом."
     }
 ];
@@ -3696,41 +3747,60 @@ document.querySelectorAll(".lang-switch button").forEach(function (btn) {
             phase: Math.random() * Math.PI * 2,
             rot: Math.random() * Math.PI,
             spin: (Math.random() - 0.5) * 0.02,          // медленное вращение
-            alpha: 0.6 + Math.random() * 0.35
+            alpha: 0.6 + Math.random() * 0.35,
+            sprite: null
         };
     }
 
-    // Снежинка: 6 лучей, на каждом по две «веточки»
-    function drawFlake(f) {
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate(f.rot);
-        ctx.beginPath();
+    // Снежинка: 6 лучей, на каждом по две «веточки».
+    // Рисуем её ОДИН раз в маленькую картинку (спрайт), а в каждом кадре только копируем —
+    // так в 10+ раз меньше работы, чем чертить линии заново 60 раз в секунду.
+    const sprites = new Map();
+    function getSprite(r, alpha) {
+        const rk = Math.round(r * 2) / 2, ak = Math.round(alpha * 10) / 10;
+        const key = rk + "|" + ak;
+        if (sprites.has(key)) return sprites.get(key);
+        const size = Math.ceil((rk + 3) * 2);
+        const c = document.createElement("canvas");
+        c.width = c.height = Math.ceil(size * dpr);
+        const g = c.getContext("2d");
+        g.scale(dpr, dpr);
+        g.translate(size / 2, size / 2);
+        g.beginPath();
         for (let i = 0; i < 6; i++) {
-            ctx.moveTo(0, 0);
-            ctx.lineTo(0, -f.r);
-            const b = f.r * 0.55, s = f.r * 0.3;
-            ctx.moveTo(0, -b); ctx.lineTo(-s, -b - s);
-            ctx.moveTo(0, -b); ctx.lineTo(s, -b - s);
-            ctx.rotate(Math.PI / 3);
+            g.moveTo(0, 0);
+            g.lineTo(0, -rk);
+            const b = rk * 0.55, s = rk * 0.3;
+            g.moveTo(0, -b); g.lineTo(-s, -b - s);
+            g.moveTo(0, -b); g.lineTo(s, -b - s);
+            g.rotate(Math.PI / 3);
         }
-        // серо-голубая подложка — чтобы снежинку было видно на светлом фоне
-        ctx.lineCap = "round";
-        ctx.strokeStyle = "rgba(90,115,145," + (f.alpha * 0.45) + ")";
-        ctx.lineWidth = f.r > 6 ? 3 : 2.6;
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(255,255,255," + f.alpha + ")";
-        ctx.lineWidth = f.r > 6 ? 1.5 : 1.2;
-        ctx.stroke();
-        ctx.restore();
+        g.lineCap = "round";
+        g.strokeStyle = "rgba(90,115,145," + (ak * 0.45) + ")";
+        g.lineWidth = rk > 6 ? 3 : 2.6;
+        g.stroke();
+        g.strokeStyle = "rgba(255,255,255," + ak + ")";
+        g.lineWidth = rk > 6 ? 1.5 : 1.2;
+        g.stroke();
+        const sp = { img: c, size: size };
+        sprites.set(key, sp);
+        return sp;
+    }
+
+    function drawFlake(f) {
+        const sp = f.sprite || (f.sprite = getSprite(f.r, f.alpha));
+        const cos = Math.cos(f.rot) * dpr, sin = Math.sin(f.rot) * dpr;
+        ctx.setTransform(cos, sin, -sin, cos, f.x * dpr, f.y * dpr);
+        ctx.drawImage(sp.img, -sp.size / 2, -sp.size / 2, sp.size, sp.size);
     }
 
     function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const newDpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (newDpr !== dpr) { sprites.clear(); flakes.forEach(function (f) { f.sprite = null; }); }
+        dpr = newDpr;
         w = window.innerWidth; h = window.innerHeight;
         canvas.width = w * dpr; canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = w < 600 ? 30 : 60;                  // на телефоне меньше
+        const count = w < 600 ? 24 : 55;                  // на телефоне меньше
         while (flakes.length < count) flakes.push(makeFlake(true));
         flakes.length = count;
     }
@@ -3739,7 +3809,8 @@ document.querySelectorAll(".lang-switch button").forEach(function (btn) {
         if (!running) return;
         const dt = last ? Math.min((t - last) / 16.7, 3) : 1;
         last = t;
-        ctx.clearRect(0, 0, w, h);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const f of flakes) {
             f.phase += 0.012 * dt;
             f.y += f.vy * dt;
