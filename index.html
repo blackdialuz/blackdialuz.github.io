@@ -161,7 +161,7 @@
        HEADER
     ========================= */
 
-    /* Новогодняя акция — полоса над шапкой (сама скрывается после 20.12.2026) */
+    /* Новогодняя акция — полоса над шапкой (сама скрывается после 31.12.2026) */
     .promo-bar {
         position: relative;
         display: block;
@@ -2522,14 +2522,14 @@
 </head>
 <body>
 
-<!-- Новогодняя акция (скрывается скриптом после 20 декабря 2026) -->
+<!-- Новогодняя акция (скрывается скриптом после 31 декабря 2026) -->
 <a class="promo-bar" id="promoBar" href="https://t.me/BlackDialShopBot" target="_blank" rel="noopener">
     <span class="promo-bar__lights" aria-hidden="true"></span>
     <span class="promo-bar__snow" aria-hidden="true"></span>
     <span class="promo-bar__inner">
         <span class="promo-bar__gift" aria-hidden="true">🎁</span>
         <span class="promo-bar__text"><b class="promo-bar__label">🎄 Новогодняя акция</b>При заказе от <strong>700 000 сум</strong> — бесплатная доставка по Ташкенту и подарочная упаковка</span>
-        <span class="promo-bar__days" id="promoDays">до 20 декабря</span>
+        <span class="promo-bar__days" id="promoDays">до 31 декабря</span>
         <span class="promo-bar__more">Заказать</span>
     </span>
 </a>
@@ -3696,8 +3696,8 @@ const I18N_UZ = [
     [".promo-bar__more", "Buyurtma berish"]
 ];
 
-/* Новогодняя акция заканчивается 20.12.2026 (по Ташкенту, UTC+5) — после этого полоса исчезает */
-const PROMO_END = Date.UTC(2026, 11, 20, 19, 0, 0); // 21.12.2026 00:00 по Ташкенту
+/* Новогодняя акция заканчивается 31.12.2026 (по Ташкенту, UTC+5) — после этого полоса исчезает */
+const PROMO_END = Date.UTC(2026, 11, 31, 19, 0, 0); // 01.01.2027 00:00 по Ташкенту
 (function hidePromoAfterEnd() {
     const bar = document.getElementById("promoBar");
     if (bar && Date.now() >= PROMO_END) bar.remove();
