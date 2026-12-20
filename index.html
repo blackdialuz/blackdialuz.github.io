@@ -2518,7 +2518,149 @@
     @media (prefers-reduced-motion: reduce) {
         .promo-bar__snow { animation: none; }
     }
+    /* =========================
+       ПОДБОР ПОДАРКА И ФИЛЬТРЫ (2026-12-20)
+    ========================= */
+    .product-card[hidden], .gift [hidden] { display: none; }
+
+    .gift {
+        margin-bottom: 28px;
+        padding: 26px 28px;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid rgba(255,108,24,0.45);
+        color: var(--text);
+        scroll-margin-top: 110px;
+    }
+    .gift h3 { font-size: 24px; letter-spacing: -0.02em; line-height: 1.2; }
+    .gift h3:focus { outline: none; }
+    .gift__note { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .gift__step { color: #ff8a45; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+
+    .gift button, .catalog-filters button { font-family: inherit; cursor: pointer; }
+    .gift__order {
+        min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px;
+        background: var(--text); color: var(--bg); font-size: 16px; font-weight: 700;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+    .gift__order:hover { background: var(--orange); color: #fff; }
+
+    .gift__options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .gift__option, .catalog-filters button {
+        min-height: 46px; padding: 0 18px; border-radius: 999px;
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);
+        color: var(--text); font-weight: 600; font-size: 15px;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .gift__option:hover, .catalog-filters button:hover { border-color: var(--text); }
+    .gift__links { display: flex; gap: 22px; margin-top: 16px; }
+    .gift__link {
+        min-height: 44px; padding: 0; border: 0; background: none;
+        color: var(--muted); text-decoration: underline; text-underline-offset: 4px; font-size: 15px;
+    }
+    .gift__link:hover { color: var(--text); }
+
+    .gift__results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .gift__item {
+        display: flex; flex-direction: column; padding: 12px; border-radius: 14px;
+        background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .gift__photo { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; background: #f3f3ef; overflow: hidden; }
+    .gift__photo img { display: block; width: 100%; height: 190px; object-fit: contain; padding: 12px; mix-blend-mode: multiply; }
+    .gift__name { margin-top: 12px; font-weight: 700; line-height: 1.3; }
+    .gift__price { margin-top: 6px; font-size: 19px; font-weight: 800; }
+    .gift__status { margin: 6px 0 14px; color: var(--muted); font-size: 14px; }
+    .gift__order { margin-top: auto; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+    .catalog-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .catalog-filters button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .catalog-count { margin-bottom: 22px; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 650px) {
+        .gift { padding: 20px 16px; margin-bottom: 22px; }
+        .gift h3 { font-size: 21px; }
+        .gift__results { grid-template-columns: 1fr; }
+        .gift__item { display: grid; grid-template-columns: 104px 1fr; column-gap: 14px; }
+        .gift__photo { grid-row: 1 / 4; align-self: start; }
+        .gift__photo img { height: 124px; padding: 6px; }
+        .gift__name { margin-top: 2px; }
+        .gift__status { margin-bottom: 10px; }
+        .gift__order { grid-column: 1 / -1; margin-top: 10px; }
+        /* фильтры на телефоне — одной строкой, листаются пальцем */
+        .catalog-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -6%; padding: 2px 6%; scrollbar-width: none; }
+        .catalog-filters::-webkit-scrollbar { display: none; }
+        .catalog-filters button { flex: none; }
+    }
+    /* =========================
+       ЭКРАНЫ САЙТА (2026-12-20): главная → разделы
+       Какой экран открыт, хранит <html data-view>, переключает скрипт siteScreens.
+       Без JavaScript видно всю страницу подряд, как раньше.
+    ========================= */
+    html[data-view="home"] [data-screen]:not([data-screen="home"]),
+    html[data-view="catalog"] [data-screen]:not([data-screen="catalog"]),
+    html[data-view="gift"] [data-screen]:not([data-screen="gift"]),
+    html[data-view="delivery"] [data-screen]:not([data-screen="delivery"]),
+    html[data-view="about"] [data-screen]:not([data-screen="about"]) { display: none; }
+
+    /* ссылка на раздел показывает страницу с самого верха, а не прячет начало под шапкой */
+    [data-screen] { scroll-margin-top: 500px; }
+    [data-screen] h2:focus { outline: none; }
+
+    .hero { min-height: 0; padding-top: 56px; padding-bottom: 40px; }
+    @media (min-width: 651px) {
+        .hero h1 { margin-top: 16px; font-size: clamp(50px, 6.4vw, 84px); letter-spacing: -4px; }
+        .hero-text, .hero-buttons { margin-top: 24px; }
+    }
+
+    .home-menu {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+        padding: 0 6% 90px;
+    }
+    .home-tile {
+        display: flex; flex-direction: column; padding: 24px;
+        border-radius: 16px; background: rgba(36,38,40,0.94); border: 1px solid var(--line);
+        color: var(--text); text-decoration: none;
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .home-tile:hover { border-color: var(--orange); background: var(--surface-2); }
+    .home-tile svg { width: 30px; height: 30px; flex: none; color: #ff8a45; }
+    .home-tile__title { margin-top: 24px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+    .home-tile__text { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+    .back-home {
+        display: flex; width: fit-content; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 18px;
+        color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none;
+    }
+    .back-home:hover { color: var(--text); }
+
+    .catalog, .delivery, .gift-screen, .about { padding-top: 46px; }
+    .gift-screen { padding-inline: 6%; padding-bottom: 100px; background: var(--bg); color: var(--text); }
+    .section-heading { margin-bottom: 34px; }
+    .to-gift { color: #ff8a45; font-weight: 600; text-underline-offset: 4px; display: inline-block; padding: 12px 0; }
+    .to-gift:hover { color: var(--text); }
+
+    @media (max-width: 1000px) { .home-menu { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 650px) {
+        .hero { padding-top: 44px; padding-bottom: 32px; }
+        .home-menu { grid-template-columns: 1fr; gap: 10px; padding: 0 5% 60px; }
+        .home-tile { display: grid; grid-template-columns: 30px 1fr; column-gap: 16px; align-items: center; min-height: 0; padding: 16px 18px; }
+        .home-tile svg { grid-row: 1 / 3; }
+        .home-tile__title { margin: 0; font-size: 18px; }
+        .home-tile__text { margin-top: 2px; font-size: 14px; }
+        .catalog, .delivery, .gift-screen, .about { padding-top: 24px; }
+        .gift-screen { padding-inline: 5%; padding-bottom: 70px; }
+        .section-heading { margin-bottom: 24px; }
+        .back-home { margin-bottom: 8px; }
+    }
 </style>
+<script>
+    /* Какой экран показать — решаем до отрисовки, чтобы страница не мигала */
+    function viewFromHash() {
+        const v = location.hash.slice(1);
+        return ["catalog", "gift", "delivery", "about"].indexOf(v) >= 0 ? v : "home";
+    }
+    document.documentElement.dataset.view = viewFromHash();
+</script>
 </head>
 <body>
 
@@ -2611,7 +2753,7 @@
 
 <main>
 
-    <section class="hero">
+    <section class="hero" data-screen="home">
 
         <div class="hero-content">
 
@@ -2652,16 +2794,6 @@
                 </a>
 
                 <a
-                    href="https://t.me/BlackDialShopBot"
-                    class="bot-button"
-                    target="_blank" rel="noopener noreferrer"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.4 18.6 19c-.2 1-0.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13.2l-4.5-1.4c-1-.3-1-1 .2-1.5L20.5 3.7c.8-.3 1.5.2 1.2.7Z"/></svg>
-                    <span class="hero-bot-text">Заказать в Telegram</span>
-                </a>
-
-
-                <a
                     href="tel:+998974048534"
                     class="phone-link"
                 >
@@ -2686,6 +2818,31 @@
 
 
 
+    <!-- Главная: вход в разделы -->
+    <nav class="home-menu" data-screen="home" aria-label="Разделы сайта">
+        <a class="home-tile" href="#catalog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1.5"/><path d="m8.5 7 .6-4.5h5.8l.6 4.5"/><path d="m8.5 17 .6 4.5h5.8l.6-4.5"/></svg>
+            <span class="home-tile__title">Каталог часов</span>
+            <span class="home-tile__text">Casio, Edifice и SKMEI с ценами</span>
+        </a>
+        <a class="home-tile" href="#gift">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9.5H4z"/><path d="M2.8 7h18.4v4H2.8z"/><path d="M12 7v13.5"/><path d="M12 7S10.8 2.8 8.3 2.8a2.1 2.1 0 0 0 0 4.2z"/><path d="M12 7s1.2-4.2 3.7-4.2a2.1 2.1 0 0 1 0 4.2z"/></svg>
+            <span class="home-tile__title">Подобрать подарок</span>
+            <span class="home-tile__text">3 вопроса — и готовый выбор</span>
+        </a>
+        <a class="home-tile" href="#delivery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 9.5h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+            <span class="home-tile__title">Доставка и оплата</span>
+            <span class="home-tile__text">По Ташкенту и всему Узбекистану</span>
+        </a>
+        <a class="home-tile" href="#about">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8.6 7.5 10 4.3-1.4 7.5-5.3 7.5-10V5.6Z"/><path d="m8.6 12 2.4 2.4 4.6-4.8"/></svg>
+            <span class="home-tile__title">О магазине</span>
+            <span class="home-tile__text">Кто мы и как с нами связаться</span>
+        </a>
+    </nav>
+
+
     <!-- =========================
          CATALOG
     ========================= -->
@@ -2693,7 +2850,10 @@
     <section
         class="catalog"
         id="catalog"
+        data-screen="catalog"
     >
+
+        <a class="back-home" href="#top"><span aria-hidden="true">←</span> <span class="back-home__text">Главная</span></a>
 
         <div class="section-heading">
 
@@ -2709,8 +2869,14 @@
                 Выберите модель и узнайте подробности
             </p>
 
+            <a class="to-gift" href="#gift">Не знаете, что выбрать? Подберём подарок</a>
+
         </div>
 
+
+        <!-- Фильтры: содержимое рисует скрипт catalogTools внизу страницы -->
+        <div class="catalog-filters" id="catalogFilters" role="group" hidden></div>
+        <p class="catalog-count" id="catalogCount" aria-live="polite" hidden></p>
 
         <div class="products-grid">
 
@@ -3066,10 +3232,33 @@
 
 
     <!-- =========================
+         ПОДБОР ПОДАРКА
+    ========================= -->
+
+    <section class="gift-screen" id="gift" data-screen="gift">
+
+        <a class="back-home" href="#top"><span aria-hidden="true">←</span> <span class="back-home__text">Главная</span></a>
+
+        <div class="section-heading">
+            <span class="section-label">ПОДАРОК</span>
+            <h2>Подобрать подарок</h2>
+            <p>Ответьте на 3 вопроса — покажем подходящие часы</p>
+        </div>
+
+        <!-- вопросы и результат рисует скрипт catalogTools внизу страницы -->
+        <div class="gift" id="giftBox"></div>
+
+    </section>
+
+
+
+    <!-- =========================
          ДОСТАВКА И ОПЛАТА
     ========================= -->
 
-    <section class="delivery" id="delivery">
+    <section class="delivery" id="delivery" data-screen="delivery">
+
+        <a class="back-home" href="#top"><span aria-hidden="true">←</span> <span class="back-home__text">Главная</span></a>
 
         <div class="section-heading">
             <span class="section-label">ДОСТАВКА И ОПЛАТА</span>
@@ -3190,9 +3379,11 @@
          ABOUT
     ========================= -->
 
-    <section class="about">
+    <section class="about" id="about" data-screen="about">
 
         <div class="about-inner">
+
+            <a class="back-home" href="#top"><span aria-hidden="true">←</span> <span class="back-home__text">Главная</span></a>
 
             <span class="section-label">
                 BLACK.DIAL.UZ
@@ -3235,7 +3426,6 @@
 
         <button
             class="message__close"
-            onclick="closeMessage()"
             aria-label="Закрыть"
         >
             ×
@@ -3330,7 +3520,9 @@
                 <div class="footer-links">
                     <a href="#top">Главная</a>
                     <a href="#catalog">Каталог часов</a>
-                    <a href="#delivery" data-open-delivery>Доставка и оплата</a>
+                    <a href="#gift">Подобрать подарок</a>
+                    <a href="#delivery">Доставка и оплата</a>
+                    <a href="#about">О магазине</a>
                 </div>
             </div>
 
@@ -3569,14 +3761,22 @@ function showProduct(index) {
 
     modal.classList.add("message--active");
     document.body.style.overflow = "hidden";
+    try { history.pushState({ productModal: true }, ""); } catch (e) { /* старый браузер */ }
 }
 
-function closeMessage() {
-    if (!modal) return;
-
+function hideMessage() {
     modal.classList.remove("message--active");
     document.body.style.overflow = "";
 }
+
+function closeMessage() {
+    if (!modal.classList.contains("message--active")) return;
+    const opened = history.state && history.state.productModal;
+    hideMessage(); // сразу: повторное нажатие не вернёт ещё на шаг назад
+    if (opened) history.back();
+}
+
+window.addEventListener("popstate", hideMessage);
 
 /* Обработчик всех кнопок «Подробнее» */
 document.querySelector(".products-grid").addEventListener("click", function (event) {
@@ -3630,7 +3830,6 @@ const I18N_UZ = [
     [".hero-text", "Xarakter, sifat va har bir detaldagi uslubni qadrlaydiganlar uchun original soatlar."],
     [".hero-badge__text", ["Original", "O'zbekiston bo'ylab yetkazib berish"]],
     [".hero .main-button", "Katalogni ko'rish"],
-    [".hero-bot-text", "Telegramda buyurtma berish"],
     [".phone-link span", "BUYURTMA VA MASLAHAT"],
     [".catalog .section-label", "KATALOG"],
     [".catalog .section-heading h2", "Bizning modellar"],
@@ -3650,6 +3849,20 @@ const I18N_UZ = [
     ]],
     [".product-button", "Batafsil"],
     [".product-tag", "Buyurtma asosida"],
+    [".back-home__text", "Bosh sahifa"],
+    [".home-tile__title", ["Soatlar katalogi", "Sovg'a tanlash", "Yetkazib berish va to'lov", "Do'kon haqida"]],
+    [".home-tile__text", [
+        "Casio, Edifice va SKMEI narxlari bilan",
+        "3 ta savol — va tayyor tanlov",
+        "Toshkent va butun O'zbekiston bo'ylab",
+        "Biz kimmiz va qanday bog'lanish mumkin"
+    ]],
+    [".to-gift", "Nimani tanlashni bilmayapsizmi? Sovg'a tanlashga yordam beramiz"],
+    [".gift-screen .section-label", "SOVG'A"],
+    [".gift-screen .section-heading h2", "Sovg'a tanlash"],
+    [".gift-screen .section-heading p", "3 ta savolga javob bering — mos soatlarni ko'rsatamiz"],
+    [".footer-links a[href='#gift']", "Sovg'a tanlash"],
+    [".footer-links a[href='#about']", "Do'kon haqida"],
     [".about h2", "Vaqt —\n                bu detal"],
     [".about p", "Black.Dial.UZ — Toshkentdagi soatlar do'koni. Katalogimizda har kungi uslub va maxsus kunlar uchun erkaklar va ayollar qo'l soatlari bor. Mos modelni tanlang, narxini biling va O'zbekiston bo'ylab yetkazib berish bilan buyurtma bering. Black.Dial.UZ obrazingizni ta'kidlaydigan zamonaviy soatlarni tanlashga yordam beradi."],
     ["#messageBotLink", "Telegramda buyurtma berish"],
@@ -3756,6 +3969,7 @@ function setLang(lang) {
 
     try { localStorage.setItem("lang", currentLang); } catch (e) { /* приватный режим */ }
     updatePromoDays(currentLang); // акция (убрать вместе с полосой)
+    document.dispatchEvent(new Event("langchange")); // фильтры и подбор подарка
 }
 
 document.querySelectorAll(".lang-switch button").forEach(function (btn) {
@@ -3774,7 +3988,218 @@ document.querySelectorAll(".lang-switch button").forEach(function (btn) {
 })();
 </script>
 
-<!-- Окно «Доставка и оплата»: открывается кнопкой «Подробнее» и ссылкой в футере -->
+<!-- Подбор подарка и фильтры каталога -->
+<script>
+(function catalogTools() {
+    /* Новая модель: добавьте сюда строку с её id (как в botIds).
+       who: m — мужчине, w — женщине, t — подростку. style: classic, sport, bright. */
+    const TRAITS = {
+        mrw230h:    { who: "mt",  style: ["sport"] },
+        aw48he:     { who: "mwt", style: ["classic", "sport"] },
+        skmei2420t: { who: "mwt", style: ["bright"] },
+        skmei2420g: { who: "mwt", style: ["classic"] },
+        skmei2237b: { who: "w",   style: ["bright", "classic"] },
+        mtpv006l:   { who: "m",   style: ["classic"] },
+        mtpv006d:   { who: "m",   style: ["classic"] },
+        mtpv006d1c: { who: "m",   style: ["classic"] },
+        f91wm7a:    { who: "mwt", style: ["sport"] },
+        f91wm3a:    { who: "mt",  style: ["sport", "bright"] },
+        efr303db:   { who: "m",   style: ["bright", "classic"] }
+    };
+
+    const TEXT = {
+        ru: {
+            step: "Вопрос {n} из 3", back: "Назад", again: "Подобрать заново",
+            found: "Вам подойдут", close: "Точного совпадения по стилю нет, но в этом бюджете есть:",
+            stock: "В наличии", preorder: "На заказ", other: "Другой стиль", order: "Заказать", details: "Подробнее: ",
+            filters: "Фильтр каталога", count: "Показано моделей: {n} из {all}",
+            q: [
+                ["Кому подарок?", [["m", "Мужчине"], ["w", "Женщине"], ["t", "Подростку"]]],
+                ["Какой бюджет?", [["300000", "До 300 000 сум"], ["500000", "До 500 000 сум"], ["700000", "До 700 000 сум"], ["0", "Не важно"]]],
+                ["Какой стиль ближе?", [["classic", "Классика"], ["sport", "Спорт и электронные"], ["bright", "Яркие, заметные"]]]
+            ],
+            f: { all: "Все", stock: "В наличии", p300: "До 300 000", p500: "До 500 000", casio: "Casio", skmei: "SKMEI" }
+        },
+        uz: {
+            step: "{n}-savol, jami 3 ta", back: "Orqaga", again: "Qaytadan tanlash",
+            found: "Sizga mos soatlar", close: "Bu uslubda aniq mos model yo'q, lekin shu narxda bor:",
+            stock: "Mavjud", preorder: "Buyurtma asosida", other: "Boshqa uslub", order: "Buyurtma berish", details: "Batafsil: ",
+            filters: "Katalog filtri", count: "Ko'rsatilgan modellar: {n} / {all}",
+            q: [
+                ["Sovg'a kimga?", [["m", "Erkakka"], ["w", "Ayolga"], ["t", "O'smirga"]]],
+                ["Byudjet qancha?", [["300000", "300 000 so'mgacha"], ["500000", "500 000 so'mgacha"], ["700000", "700 000 so'mgacha"], ["0", "Farqi yo'q"]]],
+                ["Qaysi uslub yoqadi?", [["classic", "Klassika"], ["sport", "Sport va elektron"], ["bright", "Yorqin, ko'zga tashlanadigan"]]]
+            ],
+            f: { all: "Hammasi", stock: "Mavjud", p300: "300 000 gacha", p500: "500 000 gacha", casio: "Casio", skmei: "SKMEI" }
+        }
+    };
+
+    /* Цена, название и «на заказ» берутся из самого каталога — второй раз вписывать не нужно */
+    const items = [].map.call(document.querySelectorAll(".products-grid .product-card"), function (card) {
+        const index = Number(card.querySelector("[data-product-index]").dataset.productIndex);
+        const p = products[index];
+        return {
+            card: card, index: index, id: botIds[index], name: p.name, image: p.image, priceText: p.price,
+            price: Number(p.price.replace(/\D/g, "")),
+            preorder: !!card.querySelector(".product-tag"),
+            traits: TRAITS[botIds[index]]
+        };
+    });
+
+    const gift = document.getElementById("giftBox");
+    const filters = document.getElementById("catalogFilters");
+    const count = document.getElementById("catalogCount");
+    const t = function () { return TEXT[currentLang]; };
+
+    function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text !== undefined) e.textContent = text;
+        if (tag === "button") e.type = "button";
+        return e;
+    }
+
+    /* ---------- фильтры ---------- */
+    const RULES = {
+        all:   function () { return true; },
+        stock: function (i) { return !i.preorder; },
+        p300:  function (i) { return i.price <= 300000; },
+        p500:  function (i) { return i.price <= 500000; },
+        casio: function (i) { return /^casio/i.test(i.name); },
+        skmei: function (i) { return /^skmei/i.test(i.name); }
+    };
+    let active = "all";
+
+    function applyFilter() {
+        let n = 0;
+        items.forEach(function (i) {
+            const show = RULES[active](i);
+            i.card.hidden = !show;
+            if (show) n++;
+        });
+        [].forEach.call(filters.children, function (b) {
+            b.setAttribute("aria-pressed", String(b.dataset.filter === active));
+        });
+        count.textContent = t().count.replace("{n}", n).replace("{all}", items.length);
+    }
+
+    Object.keys(RULES).forEach(function (key) {
+        const b = el("button");
+        b.dataset.filter = key;
+        b.addEventListener("click", function () { active = key; applyFilter(); });
+        filters.appendChild(b);
+    });
+
+    /* ---------- подбор подарка ---------- */
+    let step = 0;         // 0–2 вопросы, 3 результат
+    let answers = [];
+
+    function pick() {
+        const max = Number(answers[1]) || Infinity;
+        const fits = function (i) { return i.traits.style.indexOf(answers[2]) >= 0; };
+        return items
+            .filter(function (i) { return i.traits && i.price <= max && i.traits.who.indexOf(answers[0]) >= 0; })
+            .map(function (i) { return { item: i, match: fits(i) }; })
+            /* сначала подходящие по стилю, потом те, что есть в наличии, потом дороже */
+            .sort(function (a, b) {
+                return (b.match - a.match) || (a.item.preorder - b.item.preorder) || (b.item.price - a.item.price);
+            })
+            .slice(0, 3);
+    }
+
+    function resultCard(i, otherStyle) {
+        const box = el("div", "gift__item");
+        const photo = el("button", "gift__photo");
+        photo.setAttribute("aria-label", t().details + i.name);
+        const img = el("img");
+        img.src = i.image;
+        img.alt = "";
+        photo.appendChild(img);
+        photo.addEventListener("click", function () { showProduct(i.index); });
+        const order = el("a", "gift__order", t().order);
+        order.href = notInBot.indexOf(i.id) < 0 ? BOT_URL + "?start=" + i.id : BOT_URL;
+        order.target = "_blank";
+        order.rel = "noopener noreferrer";
+        box.append(photo, el("div", "gift__name", i.name), el("div", "gift__price", localizePrice(i.priceText)),
+            el("div", "gift__status", (i.preorder ? t().preorder : t().stock) + (otherStyle ? " · " + t().other : "")), order);
+        return box;
+    }
+
+    function link(text, onClick) {
+        const b = el("button", "gift__link", text);
+        b.addEventListener("click", onClick);
+        return b;
+    }
+
+    function go(n) {
+        step = n;
+        renderGift();
+        const h = gift.querySelector("h3");
+        h.tabIndex = -1;
+        h.focus({ preventScroll: true });
+        if (gift.getBoundingClientRect().top < 0) gift.scrollIntoView({ block: "start" });
+    }
+
+    function renderGift() {
+        gift.textContent = "";
+        const links = el("div", "gift__links");
+        if (step < 3) {
+            const q = t().q[step], options = el("div", "gift__options");
+            q[1].forEach(function (o) {
+                const b = el("button", "gift__option", o[1]);
+                b.addEventListener("click", function () { answers[step] = o[0]; go(step + 1); });
+                options.appendChild(b);
+            });
+            if (step > 0) links.append(link(t().back, function () { go(step - 1); }));
+            gift.append(el("div", "gift__step", t().step.replace("{n}", step + 1)), el("h3", "", q[0]), options, links);
+            return;
+        }
+        const found = pick(), grid = el("div", "gift__results");
+        gift.append(el("h3", "", t().found));
+        if (!found[0].match) gift.append(el("p", "gift__note", t().close));
+        found.forEach(function (r) { grid.appendChild(resultCard(r.item, found[0].match && !r.match)); });
+        links.append(link(t().again, function () { answers = []; go(0); }), link(t().back, function () { go(2); }));
+        gift.append(grid, links);
+    }
+
+    function render() {
+        filters.setAttribute("aria-label", t().filters);
+        [].forEach.call(filters.children, function (b) { b.textContent = t().f[b.dataset.filter]; });
+        applyFilter();
+        renderGift();
+    }
+
+    document.addEventListener("langchange", render);
+    render();
+    filters.hidden = count.hidden = false;
+})();
+</script>
+
+<!-- Экраны: главная → каталог / подарок / доставка / о магазине. Адреса: #catalog, #gift, #delivery, #about -->
+<script>
+(function siteScreens() {
+    /* закрыли окно товара — остаёмся на том же месте каталога (браузер сам прокрутку не трогает) */
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+    function top() { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
+
+    window.addEventListener("hashchange", function () {
+        const view = viewFromHash();
+        document.documentElement.dataset.view = view;
+        top();
+        const h = document.querySelector('[data-screen="' + view + '"] h2');
+        if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    });
+
+    /* нажали на раздел, который уже открыт, — просто наверх */
+    document.addEventListener("click", function (e) {
+        const a = e.target.closest('a[href^="#"]');
+        if (a && a.getAttribute("href") === (location.hash || "#top")) { e.preventDefault(); top(); }
+    });
+})();
+</script>
+
+<!-- Окно «Доставка и оплата»: открывается кнопкой «Подробнее» -->
 <script>
 (function deliveryModal() {
     const modal = document.getElementById("deliveryModal");
